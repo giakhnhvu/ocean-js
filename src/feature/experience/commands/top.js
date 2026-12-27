@@ -32,7 +32,7 @@ export async function top(message) {
       ':whale:', ':dolphin:', ':shark:', ':octopus:', ':tropical_fish:', ':shell:', ':bubbles:'
     ];
     const ranking = entries.slice(0, 10).map(([userId, xp], index) =>
-      `${rankIcons[index]} ${String(index + 1).padStart(2, '0')} <@${userId}> ─ ${Number(xp).toLocaleString()} XP`
+      `${rankIcons[index]} \`${String(index + 1).padStart(2, '0')}\` <@${userId}> ─ ${Number(xp).toLocaleString()} XP`
     );
     ranking.splice(3, 0, '﹒⊹﹒⊹﹒⊹﹒⊹﹒⊹﹒⊹﹒');
 
