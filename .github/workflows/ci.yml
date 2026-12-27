@@ -15,7 +15,7 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: giakhnhvu/ocean-heart
+  IMAGE_NAME: giakhnhvu/ocean-js
 
 jobs:
   publish:
@@ -44,7 +44,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/giakhnhvu/ocean-heart
+          images: ghcr.io/giakhnhvu/ocean-js
           tags: |
             type=raw,value=latest
             type=sha,format=long,prefix=sha-

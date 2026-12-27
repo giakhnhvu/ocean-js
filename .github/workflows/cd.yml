@@ -73,7 +73,7 @@ jobs:
 
           docker image tag \
             "$PREVIOUS_IMAGE_ID" \
-            ghcr.io/giakhnhvu/ocean-heart:rollback
+            ghcr.io/giakhnhvu/ocean-js:rollback
 
           IMAGE_TAG=rollback docker compose up \
             -d --no-build --no-deps --wait ocean-app
