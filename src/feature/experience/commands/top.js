@@ -27,11 +27,24 @@ export async function top(message) {
     const entries = Object.entries(leaderboard)
       .sort(([, a], [, b]) => Number(b) - Number(a));
 
-    return embed.setDescription(
-      entries.map(([userId, xp], index) =>
-        `**${index + 1}.** <@${userId}> • ${Number(xp).toLocaleString()}`
-      ).join('\n')
+    const rankIcons = [
+      ':och_cupvang:', ':och_cupbac:', ':och_cupdong:', ':whale:', ':dolphin:',
+      ':shark:', ':octopus:', ':tropical_fish:', ':shell:', ':bubbles:'
+    ];
+    const ranking = entries.slice(0, 10).map(([userId, xp], index) =>
+      `${rankIcons[index]} ${String(index + 1).padStart(2, '0')} <@${userId}> ─ ${Number(xp).toLocaleString()} XP`
     );
+    ranking.splice(3, 0, '﹒⊹﹒⊹﹒⊹﹒⊹﹒⊹﹒⊹﹒');
+
+    return embed
+      .setTitle(`:ocean: BẢNG XẾP HẠNG ${category.toUpperCase()} :ocean:`)
+      .setDescription([
+        '˚ ⋆ Những cư dân sôi nổi nhất đại dương ⋆ ˚',
+        ...ranking
+      ].join('\n'))
+      .setFooter({
+        text: '𝐎𝐜𝐞𝐚𝐧 𝐇𝐞𝐚𝐫𝐭 ˚⋆𖦹ᡣ˚ • Nhắn tin nhiều hơn để leo hạng nha'
+      });
   };
 
   const getButtons = () => new ActionRowBuilder().addComponents(

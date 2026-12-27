@@ -35,7 +35,7 @@ export async function getLeaderboard(category) {
   const storage = await postgresPool.query(`
     SELECT user_id, ${category} as xp
     FROM stats
-    ORDER BY ${category} DESC
+    ORDER BY ${category} DESC, user_id ASC
     LIMIT 10
   `)
     .then(result => Object.fromEntries(
