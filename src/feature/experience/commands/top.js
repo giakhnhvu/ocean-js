@@ -28,8 +28,8 @@ export async function top(message) {
       .sort(([, a], [, b]) => Number(b) - Number(a));
 
     const rankIcons = [
-      ':och_cupvang:', ':och_cupbac:', ':och_cupdong:', ':whale:', ':dolphin:',
-      ':shark:', ':octopus:', ':tropical_fish:', ':shell:', ':bubbles:'
+      '<a:och_cupvang:1586338825745997905>', '<a:och_cupbac:1586338892670439515>', '<a:och_cupdong:1586338961477865522>',
+      ':whale:', ':dolphin:', ':shark:', ':octopus:', ':tropical_fish:', ':shell:', ':bubbles:'
     ];
     const ranking = entries.slice(0, 10).map(([userId, xp], index) =>
       `${rankIcons[index]} ${String(index + 1).padStart(2, '0')} <@${userId}> ─ ${Number(xp).toLocaleString()} XP`
