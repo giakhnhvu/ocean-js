@@ -81,8 +81,8 @@ export async function parser(message) {
       await level(message)
       break
 
-    case 'cacao':
+    /*case 'cacao':
       await cacao(message)
-      break
+      break*/
   }
 }
