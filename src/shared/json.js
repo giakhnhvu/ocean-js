@@ -1,7 +1,7 @@
 import { logger } from './logger.js'
 import { load, write } from './file.js'
 
-export async function load(path) {
+export async function loadJSON(path) {
   await load(path)
     .then((data) => JSON.parse(data))
     .catch((error) => {
@@ -10,7 +10,7 @@ export async function load(path) {
     })
 }
 
-export async function write(path, json) {
+export async function writeJSON(path, json) {
   await write(path, JSON.stringify(json, null, 2)).catch((error) =>
     logger.error(`Failed to save JSON file: ${path}`, { error }),
   )
