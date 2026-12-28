@@ -2,6 +2,7 @@ services:
   ocean-redis:
     image: redis:8-trixie
     command: ['redis-server', '/etc/redis/redis.conf']
+    container_name: ocean-redis
     deploy:
       resources:
         limits:
@@ -32,6 +33,15 @@ services:
 
   ocean-postgres:
     image: postgres:18-trixie
+    command:
+      [
+        'postgres',
+        '-c',
+        'config_file=/etc/postgresql/postgresql.conf',
+        '-c',
+        'hba_file=/etc/postgresql/pg_hba.conf',
+      ]
+    container_name: ocean-postgres
     deploy:
       resources:
         limits:
@@ -48,14 +58,6 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASS}
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_DB=${POSTGRES_DB}
-    command:
-      [
-        'postgres',
-        '-c',
-        'config_file=/etc/postgresql/postgresql.conf',
-        '-c',
-        'hba_file=/etc/postgresql/pg_hba.conf',
-      ]
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
       interval: 10s
@@ -71,7 +73,7 @@ services:
 
   ocean-app:
     image: ghcr.io/giakhnhvu/ocean-js:${IMAGE_TAG:-latest}
-    env_file: app.env
+    container_name: ocean-app
     depends_on:
       ocean-redis:
         condition: service_healthy
@@ -86,6 +88,7 @@ services:
         delay: 5s
         max_attempts: 3
         window: 120s
+    env_file: app.env
     networks:
       - backend-internal
     volumes:
