@@ -47,6 +47,7 @@ jobs:
           echo "Deploying image tag: $IMAGE_TAG"
           docker compose pull ocean-app
 
+
       - name: Deploy application
         shell: bash
         env:
@@ -55,14 +56,20 @@ jobs:
         run: |
           docker compose up -d --no-build --wait ocean-app
 
-          STATUS=$(docker inspect ocean-app --format '{{.State.Status}}')
+          CONTAINER_ID=$(docker compose ps -q ocean-app)
 
-          if [ "$STATUS" != "running" ]; then
-            echo "Application failed to start."
+          if [ -z "$CONTAINER_ID" ]; then
+            echo "Application container was not found."
             exit 1
           fi
 
-          echo "Application is running."
+          docker inspect "$CONTAINER_ID" \
+            --format 'Application status: {{.State.Status}}'
+
+          docker inspect "$CONTAINER_ID" \
+            --format 'Application health: {{.State.Health.Status}}'
+
+          echo "Deployment completed successfully."
 
       - name: Rollback on failure
         if: failure() && env.HAS_PREVIOUS_IMAGE == 'true'

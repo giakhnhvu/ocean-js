@@ -25,7 +25,6 @@ services:
       timeout: 3s
     networks:
       - backend-internal
-    restart: unless-stopped
     volumes:
       - './infra/redis/redis.conf:/etc/redis/redis.conf:ro'
       - './infra/redis/users.acl:/etc/redis/users.acl:ro'
