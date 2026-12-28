@@ -42,7 +42,7 @@ jobs:
         shell: bash
         env:
           IMAGE_TAG: sha-${{ github.event.workflow_run.head_sha }}
-        working-directory: /opt/ocean-heart
+        working-directory: /opt/ocean-js
         run: |
           echo "Deploying image tag: $IMAGE_TAG"
           docker compose pull ocean-app
@@ -51,7 +51,7 @@ jobs:
         shell: bash
         env:
           IMAGE_TAG: sha-${{ github.event.workflow_run.head_sha }}
-        working-directory: /opt/ocean-heart
+        working-directory: /opt/ocean-js
         run: |
           docker compose up -d --no-build --wait ocean-app
 
@@ -67,7 +67,7 @@ jobs:
       - name: Rollback on failure
         if: failure() && env.HAS_PREVIOUS_IMAGE == 'true'
         shell: bash
-        working-directory: /opt/ocean-heart
+        working-directory: /opt/ocean-js
         run: |
           echo "Restoring previous application image..."
 
