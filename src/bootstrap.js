@@ -7,7 +7,7 @@ import { client } from './discord/client.js'
 for (const prefixes of Object.values(await loadJSON('./config/prefix.json')))
   for (const prefix of prefixes) add_prefix(prefix)
 
-for (const [channelId, parentId] of Object.entries(await loadJSON('./config/temp_voice.json')))
+for (const [channelId, parentId] of Object.entries(await loadJSON('./config/tempVoice.json')))
   add_trigger_voice_entry(channelId, parentId)
 
 void flush()

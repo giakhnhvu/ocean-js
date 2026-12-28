@@ -2,7 +2,7 @@ import { logger } from './logger.js'
 import { load, write } from './file.js'
 
 export async function loadJSON(path) {
-  await load(path)
+  return await load(path)
     .then((data) => JSON.parse(data))
     .catch((error) => {
       logger.error(`Failed to load JSON file: ${path}`, { error })

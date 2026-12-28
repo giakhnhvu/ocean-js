@@ -2,7 +2,7 @@ import { logger } from './logger.js'
 import { readFile, writeFile } from 'node:fs/promises'
 
 export async function load(path) {
-  await readFile(path, { encoding: 'utf8' })
+  return await readFile(path, { encoding: 'utf8' })
     .then((data) => {
       logger.debug(`Loaded file: ${path}`)
       return data
