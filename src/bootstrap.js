@@ -1,19 +1,15 @@
-import { loadJson } from './shared/loadJson.js';
-import { addPrefix } from './commands/parser.js';
-import { addTriggerVoiceEntry } from './feature/tempVoice/repository.js';
-import { flush } from './feature/experience/flush.js';
-import { client } from './discord/client.js';
+import { load } from '#shared/json.js'
+import { add_prefix } from '#commands/parser.js'
+import { add_trigger_voice_entry } from '#features/tempVoice/repository.js'
+import { flush } from '#features/experience/flush.js'
+import { client } from './discord/client.js'
 
-for (const prefixes of Object.values(
-  await loadJson('./config/prefix.json')
-))
-  for (const prefix of prefixes)
-    addPrefix(prefix);
+for (const prefixes of Object.values(await load('./config/prefix.json')))
+  for (const prefix of prefixes) add_prefix(prefix)
 
-for (const [channelId, parentId] of Object.entries(
-  await loadJson('./config/tempVoice.json')
-)) addTriggerVoiceEntry(channelId, parentId);
+for (const [channelId, parentId] of Object.entries(await load('./config/tempVoice.json')))
+  add_trigger_voice_entry(channelId, parentId)
 
 void flush()
 
-await client.login(process.env.TOKEN);
+await client.login(process.env.TOKEN)

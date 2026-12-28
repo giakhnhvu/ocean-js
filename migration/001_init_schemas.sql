@@ -1,3 +1,27 @@
+CREATE TABLE IF NOT EXISTS currency
+(
+    user_id BIGINT NOT NULL PRIMARY KEY,
+    amount  BIGINT NOT NULL DEFAULT 0
+        CHECK ( amount >= 0 )
+);
+
+CREATE TABLE IF NOT EXISTS donation
+(
+    user_id BIGINT NOT NULL PRIMARY KEY,
+    owo     BIGINT NOT NULL DEFAULT 0
+        CHECK ( owo >= 0 ),
+    vnd     BIGINT NOT NULL DEFAULT 0
+        CHECK ( vnd >= 0 )
+);
+
+CREATE TABLE IF NOT EXISTS purchase (
+    user_id BIGINT NOT NULL PRIMARY KEY,
+    owo     BIGINT NOT NULL DEFAULT 0
+        CHECK ( owo >= 0 ),
+    vnd     BIGINT NOT NULL DEFAULT 0
+        CHECK ( vnd >= 0 )
+);
+
 CREATE TABLE IF NOT EXISTS stats
 (
     user_id BIGINT NOT NULL PRIMARY KEY,
@@ -7,13 +31,20 @@ CREATE TABLE IF NOT EXISTS stats
         CHECK ( voice >= 0 )
 );
 
-CREATE TABLE IF NOT EXISTS voice_prefs
+CREATE TABLE IF NOT EXISTS transaction
 (
-    user_id BIGINT NOT NULL PRIMARY KEY,
-    name    VARCHAR(100)
+    id       BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id  BIGINT NOT NULL,
+    category VARCHAR(8) NOT NULL
+        CHECK ( category IN ( 'donation', 'purchase', 'refund' ) ),
+    currency VARCHAR(3) NOT NULL
+        CHECK ( currency IN ('owo', 'vnd') ),
+    amount   BIGINT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE TABLE IF NOT EXISTS valentine (
+CREATE TABLE IF NOT EXISTS valentine
+(
     user_id BIGINT NOT NULL PRIMARY KEY,
     choco   BIGINT NOT NULL DEFAULT 0
         CHECK ( choco >= 0 ),
@@ -29,31 +60,8 @@ CREATE TABLE IF NOT EXISTS valentine (
         CHECK ( sugar >= 0 )
 );
 
-CREATE TABLE IF NOT EXISTS donations
+CREATE TABLE IF NOT EXISTS voice_pref
 (
     user_id BIGINT NOT NULL PRIMARY KEY,
-    owo     BIGINT NOT NULL DEFAULT 0
-        CHECK ( owo >= 0 ),
-    vnd     BIGINT NOT NULL DEFAULT 0
-        CHECK ( vnd >= 0 )
-);
-
-CREATE TABLE IF NOT EXISTS purchases (
-     user_id BIGINT NOT NULL PRIMARY KEY,
-     owo     BIGINT NOT NULL DEFAULT 0
-         CHECK ( owo >= 0 ),
-     vnd     BIGINT NOT NULL DEFAULT 0
-         CHECK ( vnd >= 0 )
-);
-
-CREATE TABLE IF NOT EXISTS transactions
-(
-    id       BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    user_id  BIGINT NOT NULL,
-    category VARCHAR(8) NOT NULL
-        CHECK ( category IN ( 'donation', 'purchase', 'refund' ) ),
-    currency VARCHAR(3) NOT NULL
-        CHECK ( currency IN ('owo', 'vnd') ),
-    amount   BIGINT NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    name    VARCHAR(100)
 );

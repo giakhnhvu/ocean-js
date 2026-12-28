@@ -1,28 +1,27 @@
-import { Client, Events } from 'discord.js';
-import { GatewayIntentBits } from 'discord-api-types/v10';
+import { Client, Events } from 'discord.js'
+import { GatewayIntentBits } from 'discord-api-types/v10'
 
-import { ready } from './events/ready.js';
-import { guildCreate } from "./events/guildCreate.js";
-import { voiceStateUpdate } from './events/voiceStateUpdate.js';
-import { interactionCreate } from './events/interactionCreate.js';
-import { channelDelete } from './events/channelDelete.js';
-import { messageCreate } from './events/messageCreate.js';
+import { ready } from './events/ready.js'
+import { guild_create } from './events/guild_create.js'
+import { voice_state_update } from './events/voice_state_update.js'
+import { interaction_create } from './events/interaction_create.js'
+import { channel_delete } from './events/channel_delete.js'
+import { message_create } from './events/message_create.js'
 
 export const client = new Client({
-  intents: (
+  intents:
     GatewayIntentBits.Guilds |
     GatewayIntentBits.GuildMembers |
     GatewayIntentBits.GuildModeration |
     GatewayIntentBits.GuildVoiceStates |
     GatewayIntentBits.GuildMessages |
     GatewayIntentBits.GuildMessageReactions |
-    GatewayIntentBits.MessageContent
-  )
-});
+    GatewayIntentBits.MessageContent,
+})
 
-client.on(Events.ClientReady, ready);
-client.on(Events.GuildCreate, guildCreate);
-client.on(Events.VoiceStateUpdate, voiceStateUpdate);
-client.on(Events.InteractionCreate, interactionCreate);
-client.on(Events.ChannelDelete, channelDelete);
-client.on(Events.MessageCreate, messageCreate);
+client.on(Events.ClientReady, ready)
+client.on(Events.GuildCreate, guild_create)
+client.on(Events.VoiceStateUpdate, voice_state_update)
+client.on(Events.InteractionCreate, interaction_create)
+client.on(Events.ChannelDelete, channel_delete)
+client.on(Events.MessageCreate, message_create)

@@ -9,13 +9,14 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "@types/pg": "^8.23.1"
+    "@types/pg": "^8.23.1",
+    "prettier": "^3.10.3"
   },
-  "scripts": {
-    "start": "docker compose up -d --build --wait",
-    "poststart": "docker compose logs -f ocean-app",
-    "restart": "docker compose up -d --build --wait --force-recreate --no-deps ocean-app",
-    "postrestart": "docker compose logs -f ocean-app",
-    "stop": "docker compose down"
-  }
+  "imports": {
+    "#commands/*": "./src/commands/*.js",
+    "#database/*": "./src/database/*.js",
+    "#features/*": "./src/features/*.js",
+    "#shared/*": "./src/shared/*.js"
+  },
+  "scripts": {}
 }

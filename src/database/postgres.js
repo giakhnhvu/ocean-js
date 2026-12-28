@@ -1,6 +1,5 @@
-import { Pool } from 'pg';
+import { Pool } from 'pg'
 
-/** @type {import('pg').Pool} */
-export const postgresPool = new Pool({
+export const postgres_pool = new Pool({
   connectionString: process.env.POSTGRES_URL,
-});
+})

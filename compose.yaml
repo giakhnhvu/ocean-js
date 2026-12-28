@@ -1,64 +1,96 @@
 services:
   ocean-redis:
     image: redis:8-trixie
-    restart: unless-stopped
-    command: ["redis-server", "/etc/redis/redis.conf"]
-    volumes:
-      - "./infra/redis/redis.conf:/etc/redis/redis.conf:ro"
-      - "./infra/redis/users.acl:/etc/redis/users.acl:ro"
-      - redis_data:/data
+    command: ['redis-server', '/etc/redis/redis.conf']
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
     environment:
       - REDISCLI_AUTH=${REDIS_PASS}
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli --user ${REDIS_USER:-default} ping | grep -q PONG"]
+      test: ['CMD-SHELL', 'redis-cli --user ${REDIS_USER:-default} ping | grep -q PONG']
       interval: 10s
-      timeout: 3s
       retries: 5
       start_period: 5s
+      timeout: 3s
     networks:
       - backend-internal
-
+    restart: unless-stopped
+    volumes:
+      - './infra/redis/redis.conf:/etc/redis/redis.conf:ro'
+      - './infra/redis/users.acl:/etc/redis/users.acl:ro'
+      - redis_data:/data
 
   ocean-postgres:
     image: postgres:18-trixie
-    restart: unless-stopped
-    command:
-      - postgres
-      - -c
-      - config_file=/etc/postgresql/postgresql.conf
-      - -c
-      - hba_file=/etc/postgresql/pg_hba.conf
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 1G
+        reservations:
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
     environment:
       - POSTGRES_PASSWORD=${POSTGRES_PASS}
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_DB=${POSTGRES_DB}
-    volumes:
-      - "./infra/postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro"
-      - "./infra/postgres/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro"
-      - postgres_data:/var/lib/postgresql
+    command:
+      [
+        'postgres',
+        '-c',
+        'config_file=/etc/postgresql/postgresql.conf',
+        '-c',
+        'hba_file=/etc/postgresql/pg_hba.conf',
+      ]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 10s
     networks:
       - backend-internal
+    volumes:
+      - './infra/postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro'
+      - './infra/postgres/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro'
+      - postgres_data:/var/lib/postgresql
 
   ocean-app:
-    image: ghcr.io/giakhnhvu/ocean-heart:${IMAGE_TAG:-latest}
-    env_file: .env
-    restart: unless-stopped
+    image: ghcr.io/giakhnhvu/ocean-js:${IMAGE_TAG:-latest}
+    env_file: app.env
     depends_on:
       ocean-redis:
         condition: service_healthy
       ocean-postgres:
         condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+    networks:
+      - backend-internal
     volumes:
       - ./config:/app/config
       - ./logs:/app/logs
-    networks:
-      - backend-internal
 
 volumes:
   redis_data:
