@@ -23,6 +23,17 @@ jobs:
     runs-on: [self-hosted, Linux, X64]
 
     steps:
+      - name: Update production repository
+        working-directory: /opt/ocean-js
+        env:
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          git fetch origin main
+          git checkout --force --detach "$DEPLOY_SHA"
+
+          echo "Production commit:"
+          git rev-parse HEAD
+
       - name: Capture previous image
         shell: bash
         run: |
@@ -56,19 +67,20 @@ jobs:
         run: |
           docker compose up -d --no-build --wait ocean-app
 
-          CONTAINER_ID=$(docker compose ps -q ocean-app)
-
-          if [ -z "$CONTAINER_ID" ]; then
+          if ! docker inspect ocean-app >/dev/null 2>&1; then
             echo "Application container was not found."
             exit 1
           fi
 
-          docker inspect "$CONTAINER_ID" \
-            --format 'Application status: {{.State.Status}}'
+          STATUS=$(docker inspect ocean-app \
+            --format '{{.State.Status}}')
 
-          docker inspect "$CONTAINER_ID" \
-            --format 'Application health: {{.State.Health.Status}}'
+          if [ "$STATUS" != "running" ]; then
+            echo "Application is not running: $STATUS"
+            exit 1
+          fi
 
+          echo "Application status: $STATUS"
           echo "Deployment completed successfully."
 
       - name: Rollback on failure

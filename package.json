@@ -13,10 +13,10 @@
     "prettier": "^3.10.3"
   },
   "imports": {
-    "#commands/*": "./src/commands/*.js",
-    "#database/*": "./src/database/*.js",
-    "#features/*": "./src/features/*.js",
-    "#shared/*": "./src/shared/*.js"
+    "#commands/*": "./src/commands/*",
+    "#database/*": "./src/database/*",
+    "#features/*": "./src/features/*",
+    "#shared/*": "./src/shared/*"
   },
   "scripts": {}
 }
