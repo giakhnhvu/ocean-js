@@ -1,6 +1,6 @@
-import { logger } from '#shared/logger.js'
-import { redis_client } from '#database/redis.js'
-import { postgres_pool } from '#database/postgres.js'
+import { logger } from '#shared/logger'
+import { redis_client } from '#database/redis'
+import { postgres_pool } from '#database/postgres'
 
 export async function set_currency(user_id, amount) {
   await Promise.all([

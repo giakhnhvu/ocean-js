@@ -1,4 +1,4 @@
-import { logger } from '#shared/logger.js'
+import { logger } from '#shared/logger'
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } from 'discord.js'
 
 const image_options = { extension: 'png', size: 4096 }
