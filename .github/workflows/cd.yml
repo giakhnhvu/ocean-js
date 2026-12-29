@@ -58,7 +58,6 @@ jobs:
           echo "Deploying image tag: $IMAGE_TAG"
           docker compose pull ocean-app
 
-
       - name: Deploy application
         shell: bash
         env:

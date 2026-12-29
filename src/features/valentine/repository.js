@@ -71,3 +71,31 @@ export async function get_inventory_item(userId, itemId) {
   const inventory = await get_inventory(userId)
   return inventory?.[itemId] ?? 0
 }
+
+export async function cook_choco(user_id) {
+  const result = await postgres_pool.query(
+    `
+      UPDATE valentine
+      SET cacao = cacao - 1,
+          milk = milk - 1,
+          vanilla = vanilla - 1,
+          butter = butter - 1,
+          sugar = sugar - 1,
+          choco = choco + 1
+      WHERE user_id = $1
+        AND cacao >= 1
+        AND milk >= 1
+        AND vanilla >= 1
+        AND butter >= 1
+        AND sugar >= 1
+      RETURNING cacao, milk, vanilla, butter, sugar, choco
+    `,
+    [user_id],
+  )
+
+  if (!result.rows[0]) return false
+  await redis_client.hSet(`val:${user_id}`, result.rows[0]).catch((error) => {
+    logger.error('Failed to save inventory to Redis:', { error })
+  })
+  return true
+}

@@ -1,6 +1,7 @@
 import { logger } from '#shared/logger'
-import { get_all_exp_entry } from './repository.js'
+import { get_all_exp_entry, set_exp_entry } from './repository.js'
 import { postgres_pool } from '#database/postgres'
+import { client } from '../../discord/client.js'
 
 let chat_min = 15
 let chat_max = 45
@@ -48,6 +49,11 @@ function calculate_exp(category) {
 }
 
 export async function flush() {
+  for (const guild of client.guilds.cache.values())
+    for (const voiceState of guild.voiceStates.cache.values())
+      if (voiceState.channelId && voiceState.member && !voiceState.member.user.bot)
+        set_exp_entry(voiceState.member.id, 'voice', voiceState.member)
+
   const exp = get_all_exp_entry()
   if (stop_flush || exp.size === 0) {
     setTimeout(async () => await flush(), flush_interval)

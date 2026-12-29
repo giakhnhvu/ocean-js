@@ -10,7 +10,9 @@ import { permission_overwrite } from '#features/tempVoice/commands/permission_ov
 
 import { top } from '#features/experience/commands/top'
 import { level } from '#features/experience/commands/level'
-import { cacao } from '#features/valentine/commands/cacao'
+// import { cacao } from '#features/valentine/commands/cacao'
+// import { inv } from '#features/valentine/commands/inv'
+// import { cook } from '#features/valentine/commands/cook'
 
 const prefixes = new Set()
 
@@ -81,8 +83,14 @@ export async function parser(message) {
       await level(message)
       break
 
-    /*case 'cacao':
-      await cacao(message)
-      break*/
+    // case 'cacao':
+    //   await cacao(message)
+    //   break
+    // case 'inv':
+    //   await inv(message)
+    //   break
+    // case 'cook':
+    //   await cook(message)
+    //   break
   }
 }

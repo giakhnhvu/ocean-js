@@ -3,8 +3,11 @@ import { createRedisClient, redis_client } from '#database/redis'
 import { postgres_pool } from '#database/postgres'
 
 const exp = new Map()
+const excludedRoleId = '1587453453473415220'
 
-export function set_exp_entry(userId, category) {
+export function set_exp_entry(userId, category, member) {
+  if (member?.roles.cache.has(excludedRoleId)) return
+
   if (!exp.has(userId)) exp.set(userId, new Set())
 
   exp.get(userId).add(category)
