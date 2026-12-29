@@ -1,5 +1,5 @@
 import { logger } from '#shared/logger'
-import { createRedisClient, redis_client } from '#database/redis'
+import { redis_client } from '#database/redis'
 import { postgres_pool } from '#database/postgres'
 
 const exp = new Map()

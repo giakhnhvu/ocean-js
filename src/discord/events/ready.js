@@ -1,5 +1,7 @@
 import { logger } from '#shared/logger'
+// import { val_voice_ready } from '#features/valentine/events/voice_state_update'
 
-export function ready(data) {
-  logger.info(`Logged in as ${data.user.username}#${data.user.discriminator}`)
+export function ready(client) {
+  logger.info(`Logged in as ${client.user.username}#${client.user.discriminator}`)
+  /*val_voice_ready(client)*/
 }
